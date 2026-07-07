@@ -1,0 +1,19 @@
+# Firmware images
+*.bin
+
+# Arduino build artifacts
+build/
+*.hex
+*.elf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
