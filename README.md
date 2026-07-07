@@ -53,6 +53,29 @@ esptool --port COM7 --baud 460800 write-flash \
         0x0 ESP8266_GENERIC-<version>.bin
 ```
 
+## Web server (HTML / CSS / JavaScript)
+
+[`webserver.py`](webserver.py) connects the board to Wi-Fi and serves a
+self-contained control page — a status "bulb" plus **ON / OFF / TOGGLE** buttons
+that drive the onboard LED. The page uses `fetch()` to call `/on`, `/off`,
+`/toggle`, and `/status` endpoints and auto-refreshes once a second.
+
+```bash
+# 1. Edit webserver.py and set WIFI_SSID / WIFI_PASSWORD
+# 2. Copy it to the board
+python -m mpremote connect COM7 fs cp webserver.py :webserver.py
+# 3. Run it (prints the board's IP address)
+python -m mpremote connect COM7 run webserver.py
+# 4. Open http://<that-ip>/ from any device on the same network
+```
+
+To make it start automatically on boot, copy it as `main.py` instead
+(`fs cp webserver.py :main.py`).
+
+> **Security:** never commit real Wi-Fi credentials. The file ships with a
+> `CHANGE_ME` password placeholder — keep it that way in git and set the real
+> value only on the board.
+
 ## Legacy firmware: Arduino / C++
 
 The original C++ sketch lives in [`D1mini/D1mini.ino`](D1mini/D1mini.ino). It was
@@ -82,7 +105,8 @@ arduino-cli monitor -p COM7 --config baudrate=115200
 D1mini/
 ├── README.md          ← this file
 ├── OVERVIEW.md        ← deeper technical / setup notes
-├── main.py            ← MicroPython test (current firmware, auto-runs on boot)
+├── main.py            ← MicroPython blink test (auto-runs on boot)
+├── webserver.py       ← MicroPython Wi-Fi web server + LED control page
 └── D1mini/
     └── D1mini.ino     ← legacy Arduino/C++ test sketch
 ```
